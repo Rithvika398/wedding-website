@@ -1,69 +1,133 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { getWedding } from "@/lib/sanity/queries";
+import { Hero } from "@/components/Hero";
+import { Countdown } from "@/components/Countdown";
+import { StorySection } from "@/components/StorySection";
+import { ScheduleTimeline } from "@/components/ScheduleTimeline";
+import { VenueSection } from "@/components/VenueSection";
+import { Gallery } from "@/components/Gallery";
+import { FAQSection } from "@/components/FAQSection";
+import { RSVPCTA } from "@/components/RSVPCTA";
+import { SectionHeading } from "@/components/SectionHeading";
+import { Reveal } from "@/components/Reveal";
+import { ButtonLink } from "@/components/Button";
 
-export default function Home() {
+export default async function Home() {
+  const wedding = await getWedding();
+  const scheduleTeaser = wedding.schedule.map((day) => ({
+    ...day,
+    events: day.events.slice(0, 1),
+  }));
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <Hero wedding={wedding} />
+
+      <section className="border-y border-line bg-cream py-14 sm:py-16">
+        <div className="mx-auto max-w-3xl px-6 text-center sm:px-10">
+          <Reveal>
+            <p className="mb-8 text-xs uppercase tracking-[0.3em] text-sage-deep">Counting down to Rishikesh</p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <Countdown targetIso={wedding.date.iso} />
+          </Reveal>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+      </section>
+
+      <StorySection wedding={wedding} />
+
+      <section id="schedule-preview" className="bg-cream py-24 sm:py-32">
+        <div className="mx-auto max-w-5xl px-6 sm:px-10">
+          <SectionHeading eyebrow="The Wedding Weekend" heading="Four days in the mountains" />
+          <div className="mt-16 sm:mt-20">
+            <ScheduleTimeline days={scheduleTeaser} />
+          </div>
+          <Reveal className="mt-16 flex justify-center sm:mt-20">
+            <ButtonLink href="/schedule" variant="outline">
+              View Full Itinerary
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </ButtonLink>
+          </Reveal>
+        </div>
+      </section>
+
+      <VenueSection venue={wedding.venue} />
+
+      <section className="bg-ivory py-24 sm:py-32">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="relative aspect-[4/3] w-full overflow-hidden lg:col-span-6">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src={wedding.travel.gettingThere.image?.src ?? ""}
+              alt={wedding.travel.gettingThere.image?.alt ?? ""}
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </Reveal>
+          <div className="lg:col-span-6">
+            <Reveal>
+              <span className="text-xs uppercase tracking-[0.3em] text-sage-deep">Travel</span>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+                Everything you need to plan your trip
+              </h2>
+            </Reveal>
+            <Reveal delay={0.14}>
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-charcoal-soft sm:text-lg">
+                Flights, hotel blocks, shuttles, and a few of our favorite things to do in Rishikesh — all in one
+                place.
+              </p>
+            </Reveal>
+            <Reveal delay={0.2} className="mt-8">
+              <ButtonLink href="/travel" variant="outline">
+                Plan Your Trip
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </ButtonLink>
+            </Reveal>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="bg-ivory pb-24 sm:pb-32">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10">
+          <SectionHeading eyebrow="Gallery" heading="Moments along the way" className="mb-14 sm:mb-20" />
+          <Gallery images={wedding.gallery} />
+        </div>
+      </section>
+
+      <section className="bg-cream py-24 sm:py-32">
+        <div className="mx-auto max-w-3xl px-6 sm:px-10">
+          <SectionHeading eyebrow="Good to Know" heading="Frequently Asked Questions" className="mb-14 sm:mb-16" />
+          <FAQSection items={wedding.faq.slice(0, 3)} />
+          <Reveal className="mt-14 flex justify-center">
+            <ButtonLink href="/faq" variant="outline">
+              View All Questions
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </ButtonLink>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-ivory py-24 sm:py-32">
+        <div className="mx-auto max-w-2xl px-6 text-center sm:px-10">
+          <SectionHeading eyebrow="Registry" heading="Your presence is the gift" className="mb-8" />
+          <Reveal delay={0.1}>
+            <p className="mx-auto max-w-lg text-base leading-relaxed text-charcoal-soft sm:text-lg">
+              {wedding.registry.intro}
+            </p>
+          </Reveal>
+          <Reveal delay={0.18} className="mt-10">
+            <ButtonLink href="/registry" variant="outline">
+              View Registry
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </ButtonLink>
+          </Reveal>
+        </div>
+      </section>
+
+      <RSVPCTA rsvp={wedding.rsvp} />
+    </>
   );
 }
