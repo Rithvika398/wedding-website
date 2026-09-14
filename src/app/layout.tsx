@@ -24,6 +24,8 @@ const script = Allura({
   weight: "400",
 });
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Arundhati & Shubham | January 27, 2026",
   description:

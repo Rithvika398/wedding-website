@@ -4,6 +4,8 @@ import { PageHero } from "@/components/PageHero";
 import { TravelSection } from "@/components/TravelSection";
 import { RSVPCTA } from "@/components/RSVPCTA";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Travel | Arundhati & Shubham",
 };

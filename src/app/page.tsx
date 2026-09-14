@@ -13,6 +13,8 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { ButtonLink } from "@/components/Button";
 
+export const revalidate = 60;
+
 export default async function Home() {
   const wedding = await getWedding();
   const scheduleTeaser = wedding.schedule.map((day) => ({

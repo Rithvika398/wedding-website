@@ -4,6 +4,8 @@ import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { RSVPForm } from "@/components/RSVPForm";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "RSVP | Arundhati & Shubham",
 };

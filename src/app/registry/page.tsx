@@ -4,6 +4,8 @@ import { PageHero } from "@/components/PageHero";
 import { RegistrySection } from "@/components/RegistrySection";
 import { RSVPCTA } from "@/components/RSVPCTA";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Registry | Arundhati & Shubham",
 };

@@ -4,6 +4,8 @@ import { PageHero } from "@/components/PageHero";
 import { FAQSection } from "@/components/FAQSection";
 import { RSVPCTA } from "@/components/RSVPCTA";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "FAQ | Arundhati & Shubham",
 };

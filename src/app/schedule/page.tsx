@@ -4,6 +4,8 @@ import { PageHero } from "@/components/PageHero";
 import { ScheduleTimeline } from "@/components/ScheduleTimeline";
 import { RSVPCTA } from "@/components/RSVPCTA";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Schedule | Arundhati & Shubham",
 };
