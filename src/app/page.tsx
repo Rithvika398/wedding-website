@@ -45,12 +45,6 @@ export default async function Home() {
           <div className="mt-16 sm:mt-20">
             <ScheduleTimeline days={scheduleTeaser} />
           </div>
-          <Reveal className="mt-16 flex justify-center sm:mt-20">
-            <ButtonLink href="/schedule" variant="outline">
-              View Full Itinerary
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </ButtonLink>
-          </Reveal>
         </div>
       </section>
 
@@ -103,12 +97,6 @@ export default async function Home() {
         <div className="mx-auto max-w-3xl px-6 sm:px-10">
           <SectionHeading eyebrow="Good to Know" heading="Frequently Asked Questions" className="mb-14 sm:mb-16" />
           <FAQSection items={wedding.faq.slice(0, 3)} />
-          <Reveal className="mt-14 flex justify-center">
-            <ButtonLink href="/faq" variant="outline">
-              View All Questions
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </ButtonLink>
-          </Reveal>
         </div>
       </section>
 
