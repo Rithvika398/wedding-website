@@ -51,10 +51,10 @@ export function Hero({ wedding }: { wedding: Wedding }) {
 
         <motion.h1
           variants={item}
-          className="font-serif text-5xl leading-[1.05] text-balance sm:text-7xl md:text-8xl"
+          className="flex flex-col items-center font-serif text-5xl leading-[1.05] sm:block sm:text-7xl md:text-8xl"
         >
           {wedding.couple.partnerOne.firstName}
-          <span className="mx-3 font-script text-4xl text-ivory/80 sm:mx-5 sm:text-6xl md:text-7xl">&amp;</span>
+          <span className="my-1 font-script text-4xl leading-none text-ivory/80 sm:mx-5 sm:my-0 sm:text-6xl md:text-7xl">&amp;</span>
           {wedding.couple.partnerTwo.firstName}
         </motion.h1>
 
