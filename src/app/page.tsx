@@ -17,10 +17,6 @@ export const revalidate = 60;
 
 export default async function Home() {
   const wedding = await getWedding();
-  const scheduleTeaser = wedding.schedule.map((day) => ({
-    ...day,
-    events: day.events.slice(0, 1),
-  }));
 
   return (
     <>
@@ -43,7 +39,7 @@ export default async function Home() {
         <div className="mx-auto max-w-5xl px-6 sm:px-10">
           <SectionHeading eyebrow="The Wedding Weekend" heading="Four days in the mountains" />
           <div className="mt-16 sm:mt-20">
-            <ScheduleTimeline days={scheduleTeaser} />
+            <ScheduleTimeline days={wedding.schedule} />
           </div>
         </div>
       </section>
